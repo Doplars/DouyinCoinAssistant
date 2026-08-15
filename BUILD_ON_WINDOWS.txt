@@ -1,0 +1,17 @@
+抖音金币助手 v1.1 - Windows / Android Studio 构建说明
+
+1. 解压源码后，用 Android Studio 打开最外层项目目录。
+2. 等待 Gradle Sync 完成。
+3. 项目使用 compileSdk 36、targetSdk 36、minSdk 30、Java 17。
+4. 如 Android Studio 提示缺少 SDK 36，请先通过 SDK Manager 安装对应 Android SDK Platform。
+5. 连接手机并开启 USB 调试，确认 Shizuku 已安装并运行。
+6. Android Studio 顶部选择 app，点击 Run 可直接安装调试版。
+7. 生成 APK：Build -> Build App Bundle(s) / APK(s) -> Build APK(s)。
+8. 安装后先点击“授权 / 刷新 Shizuku”，再选择原版或已检测到的双开实例。
+9. “启动自动任务”会使用持久化任务队列；“停止 · 保留计时”不会清空 nextRunAt。
+10. 悬浮状态条为可选功能；如需要，请在 App 中授予“显示在其他应用上层”权限。
+
+说明：
+- 正式版 versionName = 1.0，versionCode = 100。
+- applicationId 仍为 com.local.douyincointest，用于兼容旧版覆盖安装和已有计时数据。
+- 不需要无障碍服务。

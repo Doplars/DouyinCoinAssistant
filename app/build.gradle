@@ -1,0 +1,56 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.local.douyincointest'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.local.douyincointest'
+        minSdk 30
+        targetSdk 36
+        versionCode 112
+        versionName '1.1'
+    }
+
+    splits {
+        abi {
+            enable true
+            reset()
+            include "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
+            universalApk false
+        }
+    }
+
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == "release") {
+            variant.outputs.all { output ->
+                def oldName = output.outputFileName
+                def abiList = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86"]
+                def abi = abiList.find { oldName.contains(it) }
+                if (abi != null) {
+                    output.outputFileName = "DouyinCoinAssistant-v${variant.versionName}-${abi}.apk"
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}
